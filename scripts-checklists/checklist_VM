@@ -1,9 +1,11 @@
+> **As executed:** the observation window was shortened to **15 minutes** per run (from the planned 45), samples were started by hand inside the guest rather than submitted through CAPE, and CAPE's report was not used. See `docs/Limitations.md`.
+
 ### Before the run
 - [ ] Network adapter set to host-only/custom VMnet (not NAT/Bridged)
 - [ ] Copy/paste, drag-and-drop, and shared folders disabled
 - [ ] Guest reverted to clean, hardened snapshot
 - [ ] tcpdump running on CAPE VM, writing to a run-specific file
-- [ ] Fixed run duration confirmed (45 minutes)
+- [ ] Fixed run duration confirmed (15 minutes as executed; 45 planned)
 - [ ] VirusTotal has confirmed anti-VM capability (if sample is tagged VM-aware)
 - [ ] Sample SHA-256 verified against MalwareBazaar record
 

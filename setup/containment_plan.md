@@ -32,3 +32,15 @@
 - Some monitoring tool artifacts (Regshot's compiled-in window title,
   FakeNet-NG's listening behavior) cannot be fully hidden without
   rebuilding from source and are documented rather than eliminated.
+
+## As executed (deviations from the plan)
+
+- Bare-metal logs were copied to the single-purpose log USB from within Windows
+  at the end of each run, instead of booting a Linux live USB and mounting the
+  disk read-only. Only data files (CSV, TXT, ARN, PCAP) were copied, the USB was
+  opened only on the Ubuntu analysis VM (mounted read-only, `noexec`), and the
+  OptiPlex was re-imaged afterwards. See `bare-metal-tools/scripts/intake_logs.sh`.
+- VM-side logs from all 8 runs were written to one dedicated virtual log disk
+  and read only on the analysis VM.
+- Windows Defender stayed enabled on both machines (it detected sample 003 in
+  the VM only; see `analysis/results.md`).

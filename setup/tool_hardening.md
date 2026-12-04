@@ -20,6 +20,14 @@ and what limitations remain.
   OptiPlex, so any residual detectability is symmetric and doesn't
   bias the comparison.
 
+## As-executed file names (bare metal)
+
+The renamed tools ended up on disk as `svchelper.exe.exe` (Procmon), `sysutil.exe.exe`
+(Regshot), `sysreport.exe.exe` (Autoruns) and `netreport.exe.exe` (FakeNet-NG) in
+`C:\Users\<user>\Documents\Support\`. They were renamed in File Explorer with
+extensions hidden, which added a second `.exe`. Windows' own run records (BAM)
+list these names, so a sample that reads BAM could still see them.
+
 ## Procmon
 
 - Renamed executable (e.g. `Procmon64.exe` -> `svchelper.exe`).
@@ -42,8 +50,11 @@ and what limitations remain.
 ## Autoruns / Autorunsc
 
 - Renamed executable (e.g. `Autorunsc64.exe` -> `sysreport.exe`).
-- Run via the CLI version only (no GUI window):
+- Planned: run via the CLI version only (no GUI window):
   `sysreport.exe -accepteula -a * -c > C:\logs\autoruns_output.csv`
+- As executed: the CLI export did not work reliably (it produced 0 KB files), so snapshots were saved
+  from the Autoruns GUI instead (File > Save, `.arn`) before and after each run,
+  and compared with `scripts/arn_diff.py`.
 
 ## FakeNet-NG
 
@@ -100,8 +111,9 @@ recently re-imaged/reverted.
 Before and after this hardening work, Pafish and al-khaser were run
 on both environments to produce a calibration baseline:
 
-- `calibration/vm-baseline-before-hardening.txt`
-- `calibration/vm-baseline-after-hardening.txt`
-- `calibration/bare-metal-baseline.txt`
+- VM before hardening: `calibration/pafish_before.png` and the
+  `calibration/alkhaser_before_hardening_*.png` screenshots
+- VM after hardening: `calibration/pafish_after_hardening_vm.png.png`
+- Bare metal: `calibration/pafish_before_bare_metal.jpeg`
 
 See `calibration/` for the full output and a before/after comparison.

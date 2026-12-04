@@ -1,3 +1,5 @@
+> **As executed:** the observation window was shortened to **15 minutes** per run (from the planned 45). See `docs/Limitations.md`.
+
 ### Before the run
 - [ ] No network cable connected (isolated switch only, or confirmed
       disconnected)
@@ -13,7 +15,7 @@
 - [ ] Procmon running (background capture to file)
 - [ ] Regshot pre-shot taken
 - [ ] Sample executed
-- [ ] Fixed run duration observed (45 minutes, matches VM side)
+- [ ] Fixed run duration observed (15 minutes as executed, matches VM side)
 
 ### After the run
 - [ ] Regshot post-shot taken

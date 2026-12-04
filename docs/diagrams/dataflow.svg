@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#002060"/></marker></defs>
+  <rect width="1200" height="700" fill="#fff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#002060">Data and logging flow for one sample run</text>
+  <text x="600" y="64" text-anchor="middle" font-size="15" fill="#444">Repeated for each of the 8 samples, once in the VM and once on bare metal (16 runs)</text>
+
+  <!-- timeline row -->
+  <g font-size="13">
+    <rect x="30" y="90" width="210" height="150" rx="10" fill="#F2F2F2" stroke="#7F7F7F"/>
+    <text x="135" y="114" text-anchor="middle" font-weight="bold" font-size="15" fill="#002060">1. Reset</text>
+    <text x="135" y="140" text-anchor="middle">VM: revert snapshot</text>
+    <text x="135" y="160" text-anchor="middle">OptiPlex: Clonezilla</text>
+    <text x="135" y="180" text-anchor="middle">re-image, image hash</text>
+    <text x="135" y="200" text-anchor="middle">checked first</text>
+
+    <rect x="270" y="90" width="210" height="150" rx="10" fill="#F2F2F2" stroke="#7F7F7F"/>
+    <text x="375" y="114" text-anchor="middle" font-weight="bold" font-size="15" fill="#002060">2. Start monitoring</text>
+    <text x="375" y="140" text-anchor="middle">FakeNet-NG (capture on)</text>
+    <text x="375" y="160" text-anchor="middle">Regshot shot 1</text>
+    <text x="375" y="180" text-anchor="middle">Autoruns baseline</text>
+    <text x="375" y="200" text-anchor="middle">Procmon capture</text>
+
+    <rect x="510" y="90" width="180" height="150" rx="10" fill="#FCE4D6" stroke="#C55A11"/>
+    <text x="600" y="114" text-anchor="middle" font-weight="bold" font-size="15" fill="#843C0C">3. Run sample</text>
+    <text x="600" y="140" text-anchor="middle">re-check SHA-256</text>
+    <text x="600" y="160" text-anchor="middle">run as &lt;hash&gt;.exe</text>
+    <text x="600" y="180" text-anchor="middle">wait 15 minutes,</text>
+    <text x="600" y="200" text-anchor="middle">(analysis window)</text>
+
+    <rect x="720" y="90" width="210" height="150" rx="10" fill="#F2F2F2" stroke="#7F7F7F"/>
+    <text x="825" y="114" text-anchor="middle" font-weight="bold" font-size="15" fill="#002060">4. Stop and export</text>
+    <text x="825" y="140" text-anchor="middle">Regshot shot 2 + compare</text>
+    <text x="825" y="160" text-anchor="middle">Autoruns after (.arn)</text>
+    <text x="825" y="180" text-anchor="middle">Procmon /Terminate,</text>
+    <text x="825" y="200" text-anchor="middle">export CSV; stop FakeNet</text>
+
+    <rect x="960" y="90" width="210" height="150" rx="10" fill="#F2F2F2" stroke="#7F7F7F"/>
+    <text x="1065" y="114" text-anchor="middle" font-weight="bold" font-size="15" fill="#002060">5. Move logs out</text>
+    <text x="1065" y="140" text-anchor="middle">VM: virtual log disk</text>
+    <text x="1065" y="160" text-anchor="middle">OptiPlex: log USB</text>
+    <text x="1065" y="180" text-anchor="middle">text/CSV/PCAP/.arn only,</text>
+    <text x="1065" y="200" text-anchor="middle">then reset (step 1)</text>
+  </g>
+  <g stroke="#002060" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="240" y1="165" x2="266" y2="165"/><line x1="480" y1="165" x2="506" y2="165"/>
+    <line x1="690" y1="165" x2="716" y2="165"/><line x1="930" y1="165" x2="956" y2="165"/>
+  </g>
+
+  <!-- raw logs -->
+  <path d="M1065,240 L1065,280 L600,280 L600,300" stroke="#002060" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <rect x="130" y="304" width="940" height="92" rx="10" fill="#FFF2CC" stroke="#BF9000"/>
+  <text x="600" y="328" text-anchor="middle" font-size="16" font-weight="bold" fill="#7F6000">Raw logs per run (untrusted, kept off GitHub: they hold user/host names and are up to 2 GB)</text>
+  <g font-size="13" fill="#333">
+    <text x="160" y="358">Procmon CSV</text><text x="160" y="378" font-size="11" fill="#666">every file/registry/process/network event</text>
+    <text x="400" y="358">Regshot report (.txt)</text><text x="400" y="378" font-size="11" fill="#666">registry before vs after</text>
+    <text x="620" y="358">Autoruns before/after (.arn)</text><text x="620" y="378" font-size="11" fill="#666">autostart entries</text>
+    <text x="860" y="358">FakeNet-NG capture (.pcap)</text><text x="860" y="378" font-size="11" fill="#666">all network traffic</text>
+  </g>
+  <line x1="600" y1="396" x2="600" y2="426" stroke="#002060" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- scripts -->
+  <rect x="130" y="430" width="940" height="120" rx="10" fill="#002060"/>
+  <text x="600" y="456" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">Ubuntu analysis VM: Python scripts (scripts/ in the repository)</text>
+  <g font-size="13" fill="#fff">
+    <text x="160" y="488" font-weight="bold">procmon_summary.py</text><text x="160" y="508" font-size="11" fill="#dfe7f5">process tree, exits, crashes,</text><text x="160" y="524" font-size="11" fill="#dfe7f5">Defender, network, writes</text>
+    <text x="400" y="488" font-weight="bold">regshot_filter.py</text><text x="400" y="508" font-size="11" fill="#dfe7f5">drops Windows noise,</text><text x="400" y="524" font-size="11" fill="#dfe7f5">sorts what is left</text>
+    <text x="620" y="488" font-weight="bold">arn_diff.py</text><text x="620" y="508" font-size="11" fill="#dfe7f5">added / removed</text><text x="620" y="524" font-size="11" fill="#dfe7f5">autostart entries</text>
+    <text x="860" y="488" font-weight="bold">pcap_summary.py</text><text x="860" y="508" font-size="11" fill="#dfe7f5">DNS, TLS, HTTP, DHCP,</text><text x="860" y="524" font-size="11" fill="#dfe7f5">direct-IP connections</text>
+  </g>
+  <text x="600" y="544" text-anchor="middle" font-size="11" fill="#FFD966">all four use scrub.py: user, host, SID and e-mail removed; malware domains and IPs defanged</text>
+  <line x1="600" y1="550" x2="600" y2="580" stroke="#002060" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- outputs -->
+  <rect x="130" y="584" width="455" height="92" rx="10" fill="#E2EFDA" stroke="#548235"/>
+  <text x="357" y="610" text-anchor="middle" font-size="15" font-weight="bold" fill="#375623">runs/runNN_sampleXXX/</text>
+  <text x="357" y="634" text-anchor="middle" font-size="12" fill="#333">sanitized per-run reports and Procmon extracts</text>
+  <text x="357" y="654" text-anchor="middle" font-size="12" fill="#333">for each environment (VM and bare metal)</text>
+  <rect x="615" y="584" width="455" height="92" rx="10" fill="#DEEAF6" stroke="#2E75B6"/>
+  <text x="842" y="610" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F4E79">analysis/results.md</text>
+  <text x="842" y="634" text-anchor="middle" font-size="12" fill="#333">side-by-side comparison against the 5 criteria;</text>
+  <text x="842" y="654" text-anchor="middle" font-size="12" fill="#333">a sample "differs" when 2 or more criteria differ</text>
+</svg>

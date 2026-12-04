@@ -1,0 +1,13 @@
+# Lines added to the Windows 10 guest's .vmx file (VM side only), to hide
+# the VMware signs that Pafish and al-khaser flagged. Shut the VM down
+# before editing, and boot-test after each change.
+
+hypervisor.cpuid.v0 = "FALSE"        # hide the hypervisor bit / vendor string in CPUID
+smbios.reflecthost = "TRUE"          # BIOS, serial and maker strings come from the host laptop
+ethernet0.addressType = "static"     # fixed MAC that avoids VMware's prefixes
+ethernet0.address = "<your MAC>"     #   (not 00:05:69, 00:0C:29, 00:1C:14 or 00:50:56)
+
+# Left as is, documented as limitations:
+#   - RDTSC timing checks cannot be fixed from the .vmx
+#   - vmci.sys / VMware Tools stay installed (needed for the VM to work properly)
+#   - the display adapter is still "VMware SVGA 3D" (sample 007 read it)
